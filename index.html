@@ -885,21 +885,20 @@
       const roleVal = document.getElementById('role').value;
 
       try {
-        await fetch(`${SUPABASE_URL}/rest/v1/demo_leads`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_PUBLISHABLE_KEY,
-            'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify({
-            firm_name: firmVal,
-            contact_name: nameVal,
-            phone: phoneVal,
-            role: roleVal
-          })
-        });
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/demo_leads`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'apikey': SUPABASE_PUBLISHABLE_KEY,
+    'Prefer': 'return=minimal'
+  },
+  body: JSON.stringify({
+    firm_name: firmVal,
+    contact_name: nameVal,
+    phone: phoneVal,
+    role: roleVal
+  })
+});
       } catch (err) {
         console.warn('Could not save lead:', err);
       }
